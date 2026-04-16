@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio mã nguồn mở của NHDHuy2004 - trưng bày các dự án GitHub nổi bật"
+    />
+    <title>NHDHuy2004 | Open Source Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Sora", "ui-sans-serif", "system-ui", "sans-serif"],
+              body: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              neon: "0 0 30px rgba(34, 211, 238, 0.35), 0 0 80px rgba(59, 130, 246, 0.2)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-1: #060b1a;
+        --bg-2: #0c1230;
+        --surface: rgba(10, 18, 43, 0.46);
+        --surface-strong: rgba(8, 15, 36, 0.78);
+        --border: rgba(125, 211, 252, 0.24);
+        --text: #e6f2ff;
+        --muted: #9fb4d9;
+        --cyan: #22d3ee;
+        --blue: #3b82f6;
+        --violet: #8b5cf6;
+      }
+
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(96, 165, 250, 0.45) rgba(15, 23, 42, 0.35);
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 8% 12%, rgba(34, 211, 238, 0.24), transparent 28%),
+          radial-gradient(circle at 84% 18%, rgba(139, 92, 246, 0.22), transparent 24%),
+          radial-gradient(circle at 70% 78%, rgba(59, 130, 246, 0.25), transparent 26%),
+          linear-gradient(130deg, var(--bg-1), var(--bg-2));
+        min-height: 100vh;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        background-size: 46px 46px;
+        mask-image: radial-gradient(circle at center, black 24%, transparent 88%);
+        opacity: 0.35;
+        z-index: 0;
+      }
+
+      .glass {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.24),
+          rgba(10, 18, 43, 0.42) 36%,
+          rgba(139, 92, 246, 0.18)
+        );
+        border: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+
+      .glow-ring {
+        position: relative;
+      }
+
+      .glow-ring::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background: linear-gradient(110deg, rgba(34, 211, 238, 0.7), rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.6));
+        z-index: -1;
+        filter: blur(14px);
+        opacity: 0;
+        transition: opacity 260ms ease;
+      }
+
+      .glow-ring:hover::after {
+        opacity: 0.92;
+      }
+
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 620ms ease, transform 620ms ease;
+      }
+
+      .fade-up.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .project-card {
+        transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-6px) scale(1.03);
+        border-color: rgba(34, 211, 238, 0.65);
+        box-shadow: 0 14px 38px rgba(56, 189, 248, 0.2), 0 6px 16px rgba(124, 58, 237, 0.18);
+      }
+
+      .chip {
+        background: rgba(15, 23, 42, 0.58);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      .gradient-text {
+        background-image: linear-gradient(100deg, #7dd3fc 0%, #60a5fa 36%, #a78bfa 74%, #22d3ee 100%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 8s linear infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 220% 50%;
+        }
+      }
+
+      .stagger > * {
+        animation: reveal 600ms ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      @keyframes reveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .project-card:hover {
+          transform: translateY(-4px) scale(1.015);
+        }
+      }
+    </style>
+  </head>
+  <body class="relative overflow-x-hidden">
+    <main class="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-10">
+      <header class="fade-up glass glow-ring rounded-3xl p-5 sm:p-7 lg:p-9">
+        <nav class="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-3">
+            <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan-300"></span>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-sky-100/85">Open Source Portfolio</p>
+          </div>
+          <a
+            id="githubTopLink"
+            href="https://github.com/NHDHuy2004"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-cyan-200/30 bg-slate-900/40 px-4 py-2 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200/70 hover:bg-cyan-400/10"
+          >
+            Follow on GitHub
+          </a>
+        </nav>
+
+        <section class="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
+          <div>
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-sky-100/70">Hello, I am</p>
+            <h1
+              id="profileName"
+              class="font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl"
+            >
+              NHDHuy2004
+            </h1>
+            <p id="headline" class="gradient-text mt-4 max-w-2xl text-lg font-bold sm:text-xl">
+              Crafting delightful products with clean code and impactful open source.
+            </p>
+            <p id="bio" class="mt-4 max-w-2xl text-base leading-relaxed text-sky-100/80">
+              Frontend-minded developer focused on performance, UX polish and practical engineering.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                id="ctaGithub"
+                href="https://github.com/NHDHuy2004"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 px-6 py-3 text-sm font-bold uppercase tracking-[0.15em] text-slate-950 shadow-neon transition hover:scale-[1.03]"
+              >
+                View My GitHub
+              </a>
+              <span class="chip rounded-xl px-4 py-2 text-sm text-sky-100/80">
+                <span id="repoCount">0</span> Public Repositories
+              </span>
+              <span class="chip rounded-xl px-4 py-2 text-sm text-sky-100/80">
+                <span id="followers">0</span> Followers
+              </span>
+            </div>
+          </div>
+
+          <div class="mx-auto max-w-xs sm:max-w-sm lg:mx-0">
+            <div class="glass rounded-3xl p-5 shadow-neon">
+              <img
+                id="avatar"
+                src="https://avatars.githubusercontent.com/u/9919?v=4"
+                alt="GitHub Avatar"
+                class="h-64 w-full rounded-2xl object-cover sm:h-72"
+              />
+              <div class="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-sky-100/80">
+                <div class="chip rounded-xl px-3 py-2">
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-sky-200/70">Top Stars</p>
+                  <p id="topStars" class="mt-1 text-base font-extrabold text-sky-50">0</p>
+                </div>
+                <div class="chip rounded-xl px-3 py-2">
+                  <p class="text-[10px] uppercase tracking-[0.18em] text-sky-200/70">Total Stars</p>
+                  <p id="totalStars" class="mt-1 text-base font-extrabold text-sky-50">0</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <section class="fade-up mt-12">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-sky-100/70">Selected Work</p>
+            <h2 class="font-display mt-2 text-3xl font-bold text-sky-50 sm:text-4xl">Featured GitHub Projects</h2>
+          </div>
+          <div class="glass rounded-2xl p-2">
+            <label for="sortMode" class="sr-only">Sort repositories</label>
+            <select
+              id="sortMode"
+              class="rounded-xl bg-slate-900/60 px-4 py-2 text-sm font-semibold text-sky-100 outline-none ring-0"
+            >
+              <option value="stars">Sort by Stars</option>
+              <option value="updated">Sort by Last Updated</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="loading" class="glass rounded-2xl p-5 text-center text-sky-100/85">
+          Loading repositories from GitHub...
+        </div>
+
+        <div id="error" class="hidden rounded-2xl border border-rose-300/40 bg-rose-950/30 p-5 text-center text-rose-100"></div>
+
+        <div id="projects" class="stagger grid gap-5 sm:grid-cols-2 xl:grid-cols-3"></div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 mx-auto mb-8 mt-14 max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div class="glass rounded-2xl px-5 py-4 text-sm text-sky-100/80 sm:flex sm:items-center sm:justify-between">
+        <p>
+          © <span id="year"></span> NHDHuy2004. Built for GitHub Pages with HTML, Tailwind CSS and Vanilla JavaScript.
+        </p>
+        <div class="mt-3 flex items-center gap-3 sm:mt-0">
+          <a
+            id="footerGithub"
+            href="https://github.com/NHDHuy2004"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="rounded-lg border border-cyan-200/25 p-2 transition hover:bg-cyan-400/10"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.34.724-4.042-1.61-4.042-1.61-.546-1.385-1.332-1.754-1.332-1.754-1.09-.744.083-.729.083-.729 1.205.085 1.84 1.236 1.84 1.236 1.07 1.833 2.807 1.304 3.492.997.108-.775.418-1.304.762-1.604-2.665-.304-5.467-1.335-5.467-5.93 0-1.31.465-2.38 1.235-3.22-.12-.303-.54-1.524.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.225 2.874.105 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.922.42.36.81 1.096.81 2.22 0 1.604-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+          </a>
+          <a
+            href="mailto:your-email@example.com"
+            aria-label="Email"
+            class="rounded-lg border border-cyan-200/25 p-2 transition hover:bg-cyan-400/10"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 6h16v12H4z" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const USERNAME = "NHDHuy2004";
+      const REPOS_API = `https://api.github.com/users/${USERNAME}/repos?per_page=100`;
+      const PROFILE_API = `https://api.github.com/users/${USERNAME}`;
+      const FEATURED_FORK_STAR_THRESHOLD = 50;
+
+      const languageColors = {
+        JavaScript: "bg-yellow-400 text-yellow-950",
+        TypeScript: "bg-blue-400 text-blue-950",
+        HTML: "bg-orange-400 text-orange-950",
+        CSS: "bg-cyan-400 text-cyan-950",
+        Python: "bg-emerald-400 text-emerald-950",
+        Java: "bg-red-400 text-red-950",
+        C: "bg-slate-400 text-slate-950",
+        "C++": "bg-indigo-400 text-indigo-950",
+        Go: "bg-sky-400 text-sky-950",
+        Rust: "bg-amber-500 text-amber-950",
+        PHP: "bg-violet-400 text-violet-950",
+        Vue: "bg-green-400 text-green-950",
+      };
+
+      const projectsEl = document.getElementById("projects");
+      const loadingEl = document.getElementById("loading");
+      const errorEl = document.getElementById("error");
+      const sortModeEl = document.getElementById("sortMode");
+
+      let repositories = [];
+
+      function formatDate(isoString) {
+        return new Date(isoString).toLocaleDateString("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        });
+      }
+
+      function escapeHtml(str = "") {
+        return str
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      function sortRepositories(repos, mode = "stars") {
+        const copied = [...repos];
+        if (mode === "updated") {
+          return copied.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+        }
+        return copied.sort((a, b) => {
+          if (b.stargazers_count !== a.stargazers_count) {
+            return b.stargazers_count - a.stargazers_count;
+          }
+          return new Date(b.updated_at) - new Date(a.updated_at);
+        });
+      }
+
+      function createProjectCard(repo, index) {
+        const lang = repo.language || "Unknown";
+        const langClass = languageColors[lang] || "bg-slate-300 text-slate-900";
+        const description = repo.description || "No description provided.";
+
+        return `
+          <article class="project-card glass glow-ring rounded-2xl p-5" style="animation-delay: ${index * 85}ms">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-lg font-extrabold text-sky-50">${escapeHtml(repo.name)}</h3>
+              ${
+                repo.fork
+                  ? '<span class="rounded-full border border-violet-300/40 bg-violet-500/20 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-violet-100">Fork</span>'
+                  : ""
+              }
+            </div>
+
+            <p class="mt-3 line-clamp-3 min-h-[72px] text-sm leading-relaxed text-sky-100/80">
+              ${escapeHtml(description)}
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="rounded-full px-2.5 py-1 font-semibold ${langClass}">${escapeHtml(lang)}</span>
+              <span class="chip rounded-full px-2.5 py-1 text-sky-100/90">⭐ ${repo.stargazers_count}</span>
+              <span class="chip rounded-full px-2.5 py-1 text-sky-100/90">🍴 ${repo.forks_count}</span>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between text-xs text-sky-200/75">
+              <p>Updated: ${formatDate(repo.updated_at)}</p>
+              <a
+                href="${repo.html_url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg border border-cyan-200/30 px-3 py-1.5 font-bold uppercase tracking-[0.12em] text-cyan-100 transition hover:border-cyan-200/70 hover:bg-cyan-400/10"
+              >
+                Open Repo
+              </a>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderProjects(mode = "stars") {
+        const sorted = sortRepositories(repositories, mode);
+        projectsEl.innerHTML = sorted.map((repo, index) => createProjectCard(repo, index)).join("");
+      }
+
+      async function fetchProfile() {
+        const response = await fetch(PROFILE_API);
+        if (!response.ok) {
+          throw new Error("Could not fetch profile information.");
+        }
+
+        const profile = await response.json();
+        document.getElementById("profileName").textContent = profile.name || profile.login;
+        document.getElementById("bio").textContent =
+          profile.bio || "Frontend and open source enthusiast who loves building practical products.";
+        document.getElementById("avatar").src = profile.avatar_url;
+        document.getElementById("avatar").alt = `${profile.login} avatar`;
+        document.getElementById("followers").textContent = profile.followers ?? 0;
+
+        const githubUrl = profile.html_url;
+        ["ctaGithub", "githubTopLink", "footerGithub"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = githubUrl;
+        });
+      }
+
+      async function fetchRepositories() {
+        const response = await fetch(REPOS_API);
+        if (!response.ok) {
+          throw new Error("Could not fetch repositories from GitHub API.");
+        }
+
+        const repos = await response.json();
+
+        // Hide fork repos unless they are truly prominent.
+        repositories = repos.filter((repo) => !repo.fork || repo.stargazers_count >= FEATURED_FORK_STAR_THRESHOLD);
+
+        const totalStars = repositories.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
+        const maxStars = repositories.reduce((max, repo) => Math.max(max, repo.stargazers_count || 0), 0);
+
+        document.getElementById("repoCount").textContent = repositories.length;
+        document.getElementById("totalStars").textContent = totalStars;
+        document.getElementById("topStars").textContent = maxStars;
+      }
+
+      function setupScrollReveal() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+
+        document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
+      }
+
+      async function init() {
+        document.getElementById("year").textContent = new Date().getFullYear();
+        setupScrollReveal();
+
+        try {
+          await Promise.all([fetchProfile(), fetchRepositories()]);
+
+          loadingEl.classList.add("hidden");
+          renderProjects(sortModeEl.value);
+
+          if (repositories.length === 0) {
+            projectsEl.innerHTML =
+              '<div class="glass rounded-2xl p-5 text-center text-sky-100/80 sm:col-span-2 xl:col-span-3">No repositories available to display.</div>';
+          }
+        } catch (error) {
+          loadingEl.classList.add("hidden");
+          errorEl.classList.remove("hidden");
+          errorEl.textContent =
+            "Không thể tải dữ liệu từ GitHub API lúc này. Vui lòng thử lại sau hoặc kiểm tra giới hạn API.";
+          console.error(error);
+        }
+      }
+
+      sortModeEl.addEventListener("change", () => {
+        if (!repositories.length) return;
+        renderProjects(sortModeEl.value);
+      });
+
+      init();
+    </script>
+  </body>
+</html>
